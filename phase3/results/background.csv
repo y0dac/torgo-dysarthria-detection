@@ -1,0 +1,5 @@
+what,value
+"AUC of background level alone, per clip",0.8098
+"AUC of background level alone, per person",0.9107
+Spearman: background vs answer of the base model,-0.7393
+Spearman: background vs answer of the PST model,-0.7
