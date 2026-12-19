@@ -1,0 +1,8 @@
+step,accuracy,balanced_accuracy,auc,auc_misleading_noise
+Always answer control,0.6207,0.5,0.5,0.5
+Phase 2 SVM,0.6384,0.6371,0.6893,0.5082
+Phase 2 SVM + P + S + T,0.603,0.6152,0.6576,0.5867
+"Phase 2 features, new classifier + S",0.652,0.6514,0.7375,0.5599
+wav2vec2 + clarity scores + S,0.7054,0.6927,0.7953,0.6874
+WavLM,0.7657,0.7542,0.875,0.7193
+WavLM + S (final),0.7561,0.7454,0.8675,0.8212

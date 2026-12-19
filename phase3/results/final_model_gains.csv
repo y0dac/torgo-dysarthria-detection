@@ -1,0 +1,9 @@
+over,variant,test_set,auc_gain,ci_low,ci_high
+paper,WavLM+S,speech,0.0728,-0.0714,0.2394
+paper,WavLM+S,swapped,0.2979,0.1204,0.4524
+paper,paper+S,speech,0.0084,-0.0294,0.0497
+paper,paper+S,swapped,0.058,-0.0138,0.1014
+paper,WavLM,speech,0.0677,-0.0424,0.1953
+paper,WavLM,swapped,0.1485,0.0575,0.2263
+WavLM,WavLM+S,speech,0.0051,-0.0319,0.0452
+WavLM,WavLM+S,swapped,0.1495,0.0487,0.2471

@@ -1,0 +1,9 @@
+variant,test_set,auc_gain,ci_low,ci_high
+WC,speech,0.0968,-0.0386,0.227
+WC,swapped,0.2238,0.0451,0.3428
+W,speech,0.0949,-0.0403,0.2244
+W,swapped,0.2174,0.0435,0.3324
+C,speech,0.0283,-0.1785,0.2497
+C,swapped,0.2674,0.0377,0.4251
+B,speech,0.0201,-0.0382,0.0869
+B,swapped,0.077,-0.0343,0.1657
