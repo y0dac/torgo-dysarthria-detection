@@ -1,12 +1,27 @@
 # Analysis: what happened and why
 
+## The short version
+
+| ROC-AUC unless noted, new people, 25 runs | Phase 2 | Paper's wav2vec2, rebuilt | **Final: WavLM + noise swap** |
+|---|---|---|---|
+| Normal speech | 0.689 | 0.832 | **0.868** |
+| Misleading background noise | 0.508 | 0.576 | **0.821** |
+| Raw silence (ideal 0.5) | 0.806 | **0.503** | 0.629 |
+| People classified correctly | 11 of 15 | 11 of 15 | 11 of 15 |
+
+- **What improved over the paper:** resistance to misleading background noise. The gain over its strongest rebuilt method is +0.298 AUC, 95% interval +0.120 to +0.452.
+- **What is not proven:** better detection on normal speech (+0.073, interval −0.071 to +0.239) and more people right (11 of 15 for both).
+- **Where the paper's method is better:** on raw silence it is at chance, as it should be. Ours still picks up some recording clues.
+
+Sections 1 to 7 cover the first attempt (P, S, T on the Phase 2 model). Sections 8 and 9 cover the later models.
+
 ## 1. Weak points of Phase 2
 
 1. **The test voices were not new.** Phase 2 grouped clips by *session*, not by *person*. 5 of the 6 test sessions belong to people who were also in training. With truly new people, the baseline's AUC drops from 0.851 to 0.689.
 2. **The denoiser ignored our noise sample.** With `stationary=False`, the library does not use `y_noise`.
 3. **The silence test was too easy to pass.** It found usable silence in 55% of dysarthric clips but only 7% of control clips, and most of those came from one person. Given raw silence from all 15 people, the baseline SVM reaches AUC 0.806, *higher* than its 0.689 on speech.
 
-## 2. Did the improvement work?
+## 2. Did the first attempt work?
 
 **Not for accuracy.** On new people the AUC goes from 0.689 to 0.658. Redrawing the 15 people 2,000 times gives a change of −0.03, with a 95% interval from −0.12 to +0.05. We cannot claim a gain or a loss.
 
@@ -70,7 +85,32 @@ It shows how misleading one lucky split can be.
 - **Checks added later.** The wrong-class noise test was added before we saw any results. The background analysis and the 8 other splits were added after, to explain them.
 - **Scope:** one dataset, English, head mic only.
 
-## 8. What we would do next
+## 8. Comparing with the paper on the same clips
+
+We rebuilt four of the seven methods in Schu et al. The frozen wav2vec2 method was the strongest (0.832 on normal speech). Our first pretrained model (wav2vec2 recogniser features plus clarity scores) reached 0.795, so it did not beat the paper.
+
+Under misleading noise the paper's methods drop: wav2vec2 from 0.832 to 0.576, openSMILE from 0.745 to 0.615.
+
+## 9. The final model
+
+WavLM features, four layers averaged, trained with noise-swapped copies. We fixed three claims before scoring. One passed (harder to mislead) and two did not (better detection, at least 12 of 15 people).
+
+| AUC | Normal speech | Misleading noise |
+|---|---|---|
+| Paper's wav2vec2 | 0.832 | 0.576 |
+| Paper's wav2vec2 + noise swap | 0.827 | 0.613 |
+| WavLM | 0.875 | 0.719 |
+| **WavLM + noise swap** | **0.868** | **0.821** |
+
+- **Clearly better than Phase 2.** On the same clips and folds the AUC rises from 0.689 to 0.868 (+0.167 when clips are averaged over the seeds, interval +0.050 to +0.292, calculated after the main results). Accuracy rises from 63.8% to 75.6%, where always answering "control" gives 62.1%. The largest rise comes with the WavLM features. Step by step: `Phase2_vs_Phase3_Comparison.ipynb`.
+- **Both parts help.** WavLM alone beats the paper's method under misleading noise, and the swap adds +0.149 (interval +0.049 to +0.247).
+- **The test favours us to some degree**, because we train on clips mixed in the same way, though with different people. WavLM without the swap also improves, so that is not the whole story.
+- **Same four errors as the paper's method:** MC04 is called dysarthric, and F03, F04 and M03 are called control.
+- **Not an independent test.** WavLM was chosen because it had already done well on these 15 people in a separate notebook.
+- **A second check, added later:** leave one person out with all clips pooled into one AUC, the measure used in the separate WavLM notebook. The paper's method gets 0.739 and our final model 0.833. The gain of +0.094 (interval −0.063 to +0.272) is still not certain. The notebook gets 0.786 when its WavLM layer is chosen on training people only. These numbers cannot be set beside the table above, which averages 25 runs.
+- **Our choices where the paper gives no detail:** wav2vec2-base, last layer, 20 epochs. Its three heavier networks were not rebuilt.
+
+## 10. What we would do next
 
 1. Record both groups in the same room with the same equipment. No processing step can fully replace that.
 2. Test on a second dataset, to see whether the model learned dysarthria or TORGO.

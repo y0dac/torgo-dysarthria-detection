@@ -221,7 +221,7 @@ def gridlines(s, x1, x2, base, H, levels=(0.25, 0.5, 0.75, 1.0)):
 
 
 SECTIONS = ["Phase 2", "Changes", "Results", "Why"]
-TOTAL = 14
+TOTAL = 17
 
 
 def section_of(idx):
