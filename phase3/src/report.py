@@ -59,10 +59,10 @@ def leave_one_out_table(predictions):
     return votes.rename(columns={"pred": "share_of_clips_called_dysarthric"})
 
 
-def bootstrap_auc_gain(predictions, variant, test_set="speech", n_rounds=2000):
+def bootstrap_auc_gain(predictions, variant, test_set="speech", n_rounds=2000, protocol="person_cv"):
     """Is the gain real, or luck in which 15 people we have?
     Redraw the people many times and recompute the gain each time."""
-    df = predictions[(predictions["protocol"] == "person_cv") & (predictions["model"] == "SVM")
+    df = predictions[(predictions["protocol"] == protocol) & (predictions["model"] == "SVM")
                      & (predictions["test_set"] == test_set)
                      & predictions["variant"].isin(["base", variant])]
     # Average each clip over the seeds, then put both models side by side

@@ -5,3 +5,7 @@ __pycache__/
 .DS_Store
 features_quick/
 results_quick/
+# Large features; the run_*.py scripts recreate them
+phase3/features/w2v_*
+phase3/features/paper_*
+phase3/features/wavlm_*
